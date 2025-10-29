@@ -14,6 +14,9 @@ class ToDoList extends StatefulWidget{
 class ToDoListState extends State<ToDoList>{
 
   List<String> tasklist=["1","2","3"];
+
+TextEditingController TextC = TextEditingController();
+
 @override
   Widget build(BuildContext context) {
    return MaterialApp(
@@ -29,6 +32,7 @@ class ToDoListState extends State<ToDoList>{
             children: [
               Expanded(
                 child: TextField(
+                  controller: TextC,
                   decoration: InputDecoration(
                     border: OutlineInputBorder(),
                     label: Text("Enter a task")
@@ -44,7 +48,8 @@ class ToDoListState extends State<ToDoList>{
                 child: Text("Click to Add"),
                 onPressed: (){
                 setState(() {
-                  tasklist.add("New Task");
+                  tasklist.add(TextC.text);
+                  TextC.clear();
                 });
               },
               )
@@ -59,7 +64,14 @@ class ToDoListState extends State<ToDoList>{
                     Expanded(child: Container(
                       padding: EdgeInsets.all(10),
                       child: Text(tasklist[index]),
-                    ))
+                    )),
+                     MaterialButton(
+                      child:Icon(Icons.delete,color: Colors.red),
+                      onPressed: (){
+                      setState(() {
+                        tasklist.removeAt(index);
+                      });
+                    })
                   ],
                 );
               }
