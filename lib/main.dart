@@ -1,95 +1,88 @@
 import 'package:flutter/material.dart';
 
-void main (){
-  runApp(MainApp());
+
+void main(){
+  runApp (MainApp());
 }
 
-class MainApp extends StatefulWidget{
-  @override
-  State<MainApp> createState() => _MainAppState();
-}
-
-class _MainAppState extends State<MainApp> {
-
-String Displaytext = "No Text";
-
-List<String> tasklist = [];
-
-TextEditingController TextController = TextEditingController();
+class MainApp extends StatelessWidget{
+  MainApp({super.key});
+  double Size = 0;
 
   @override
   Widget build(BuildContext context) {
+
+    Size = MediaQuery.of(context).size.width/5;
+
     return MaterialApp(
       home: Scaffold(
-        appBar:AppBar(title: Text("Todo List"),
-        backgroundColor: Colors.blue,
-        centerTitle: false),
+        backgroundColor: Colors.black,
         body: Column(
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: 
-                Container(
-              padding: EdgeInsets.all(10),
-              child: TextField(
-                controller: TextController,
-              decoration: InputDecoration(border: OutlineInputBorder(),
-              label: Text("Enter a task")),
+          children:[
+            Container(
+              alignment: Alignment.bottomRight,
+              child: Text("50", style: TextStyle(color: Colors.white,fontSize:100)),
             ),
-            )
+            Column(
+              children: [
+                Row(
+                  children: [
+                    calcButton ("7",Colors.white38),
+                    calcButton ("8",Colors.white38),
+                    calcButton ("9",Colors.white38),
+                    calcButton ("/",Colors.orange)
+                  ],
                 ),
-                
-            MaterialButton(
-              color: Colors.white,
-              height: 50,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-              child: Text("Click"),
-              onPressed: () {
-                setState(() {
-                  tasklist.add(TextController.text);
-                  TextController.clear();
-                });
-            },),
+
+                Row(
+                  children: [
+                    calcButton ("4",Colors.white38),
+                    calcButton ("5",Colors.white38),
+                    calcButton ("6",Colors.white38),
+                    calcButton ("*",Colors.orange)
+                  ],
+                ),
+
+                Row(
+                  children: [
+                    calcButton ("1",Colors.white38),
+                    calcButton ("2",Colors.white38),
+                    calcButton ("3",Colors.white38),
+                    calcButton ("-",Colors.orange)
+                  ],
+                ),
+
+                Row(
+                  children: [
+                    calcButton ("0",Colors.white38),
+                    calcButton (".",Colors.white38),
+                    calcButton ("=",Colors.white38),
+                    calcButton ("+",Colors.orange)
+                  ],
+                )
 
               ],
-            ),
-          
-         
-
-          Flexible(
-            child: ListView.builder(
-              itemCount: tasklist.length,
-              itemBuilder: (context,index) {
-                return Row(
-              children: [
-                Expanded(
-                    child:  Container(
-                  padding: EdgeInsets.all(10),
-                child: Text(tasklist[index])
-                )),
-                MaterialButton(
-                  child: Icon(Icons.delete,
-                  color: Colors.red
-                  ),
-                  onPressed: (){
-                    setState(() {
-                      tasklist.removeAt(index);
-                    });
-                  },
-                  )
-              ],
-            );
+            )
             
-              }
-            ),
-          )
-
-
-
           ],
         ),
-      ),
+      )
     );
   }
+Widget calcButton (String text, Color bgColor){
+  return Container(
+                      decoration: BoxDecoration(
+                        color: bgColor,
+                      borderRadius: BorderRadius.circular(100)
+                      ),
+                      child:  Text(text,
+                      style: TextStyle(color: Colors.white, fontSize:30)
+                      ),
+                      alignment: Alignment.center,
+                      margin: EdgeInsets.all(10),
+                      height: Size,
+                      width: Size,
+                    );
+}
+
 }
