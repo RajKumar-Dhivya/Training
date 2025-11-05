@@ -5,6 +5,8 @@ void main () {
 }
 
 class NewApp extends StatefulWidget{
+  const NewApp({super.key});
+
   
   @override
   State<StatefulWidget> createState() {
