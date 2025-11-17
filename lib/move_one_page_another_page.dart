@@ -41,6 +41,7 @@ class secondPage extends StatelessWidget{
       appBar: AppBar(
         title: Text("Second Page"),
         backgroundColor: Colors.green,
+        centerTitle: true
       ),
       body: Center(
         child:  Column(
@@ -51,7 +52,7 @@ class secondPage extends StatelessWidget{
             Navigator.pop(context);
           },
           color: Colors.blue,
-          child: Text("Back to Main Page"))
+          child: Text("Back to Main Page")),
         ],
       ),)
     );
