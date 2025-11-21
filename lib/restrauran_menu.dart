@@ -12,7 +12,7 @@ class MainApp extends StatelessWidget {
     return  MaterialApp(
       home:  Scaffold(
         appBar:AppBar(
-          title: Text("Eshukutty Restaurant Menu",
+          title: Text("Restaurant Menu",
           style: TextStyle(
             color: Colors.white
           ),
